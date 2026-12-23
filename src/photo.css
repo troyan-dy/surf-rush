@@ -1,0 +1,105 @@
+#photo,
+#viewfinder {
+  inset: 0;
+  position: fixed;
+  touch-action: none;
+}
+#photo {
+  z-index: 6;
+  font-size: clamp(14px, 1.18vw, 22px);
+}
+#viewfinder {
+  cursor: grab;
+}
+#viewfinder:active {
+  cursor: grabbing;
+}
+.photo-left,
+#photo-save {
+  display: flex;
+  align-items: center;
+  gap: 0.77em;
+  position: absolute;
+  top: var(--up);
+  left: var(--left);
+  text-shadow: 0 2px 6px #021420ad;
+  font-weight: 800;
+}
+.photo-left span {
+  font: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 1.61em;
+}
+#photo #photo-save {
+  left: auto;
+  right: var(--right);
+  background: var(--gold);
+  color: var(--ink);
+  height: var(--circle);
+  padding: 0 1.3em;
+  border-radius: 7px;
+  text-shadow: none;
+  box-shadow: 0 3px 15px #03172229;
+}
+.photo-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: absolute;
+  bottom: var(--base);
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  width: max-content;
+  max-width: 92vw;
+  text-align: center;
+}
+#photo-hint {
+  font-size: 0.94em;
+  text-shadow:
+    0 1px 5px #031530,
+    0 1px 14px #000;
+}
+.photo-tools div {
+  padding: 3px 8px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--edge);
+  border-radius: 45px;
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+}
+.photo-tools button {
+  width: 42px;
+  height: 42px;
+  font-size: 1.46em;
+  display: grid;
+  place-items: center;
+}
+.photo-tools input {
+  width: min(163px, 36vw);
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+#photo-reset .icon {
+  width: 20px;
+  height: 20px;
+}
+.photo-tools button:hover {
+  color: var(--gold);
+}
+@media (max-width: 530px) {
+  .photo-left span {
+    display: none;
+  }
+}
+@media (max-height: 520px) {
+  #photo-hint {
+    display: none;
+  }
+  .photo-tools div {
+    padding: 0;
+  }
+}
